@@ -25,7 +25,7 @@ A starter kit for porting games (C64, CPC, arcade) to the BBC Micro with a codin
 ## Local changes
 - Working tree clean apart from the new Makefile and this file.
 - 2026-11-22: `template\local.ps1` (gitignored, this machine only) `B2` changed to `D:\tools\beeb\b2\b2\b2.exe`.
-- Stale paths still in tracked files (not changed): `py\tests\paths.py`, `py\tests\test_*.py`, `lib\test\bench\bench_depack.py`, `py\examples\make_disc_example.py`, `skills\beeb-start-port\SKILL.md` point at `C:\Users\khcon\OneDrive\BEEB\...` (the new paths are listed in OneDrive\Dev\path-references.csv). Other repos' CLAUDE.md files also point at the kit's old OneDrive path.
+- Stale paths still in tracked files (not changed): `py\tests\paths.py`, `py\tests\test_*.py`, `lib\test\bench\bench_depack.py`, `py\examples\make_disc_example.py`, `skills\beeb-start-port\SKILL.md` point at `C:\Users\khcon\OneDrive\Retro\BEEB\...` (the new paths are listed in OneDrive\Dev\path-references.csv). Other repos' CLAUDE.md files also point at the kit's old OneDrive path.
 
 ## Status and next steps
 - Active: the latest merges (2026-11-14 and 2026-11-18) added what the CPC demo ports (Isometrikum, Square Roots) and the phX port taught, phX's tools and three new skills.

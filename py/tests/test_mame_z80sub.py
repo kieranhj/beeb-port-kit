@@ -10,7 +10,7 @@ from beeb_port_kit.mame import z80sub
 
 HAVE_Z80 = importlib.util.find_spec("z80") is not None
 T1942 = Path(os.environ.get("T1942_BEEB", r"C:\Users\khcon\OneDrive\BEEB\Repos\1942-beeb"))
-MAME = Path(os.environ.get("MAME_DIR", r"C:\Users\khcon\OneDrive\Arcade\MAME"))
+MAME = Path(os.environ.get("MAME_DIR", r"C:\Users\khcon\OneDrive\Retro\Arcade\MAME"))
 ZIP1942 = MAME / "roms" / "1942.zip"
 RIP = T1942 / "tools" / "output" / "snd" / "rip"
 
