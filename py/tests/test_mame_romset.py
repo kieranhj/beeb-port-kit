@@ -11,7 +11,7 @@ from beeb_port_kit.mame import romset
 from beeb_port_kit.mame.romset import GfxLayout, rgn_frac
 
 T1942 = Path(os.environ.get("T1942_BEEB", r"C:\Users\khcon\OneDrive\BEEB\Repos\1942-beeb"))
-MAME = Path(os.environ.get("MAME_DIR", r"C:\Users\khcon\OneDrive\Retro\Arcade\MAME"))
+MAME = Path(os.environ.get("MAME_DIR", r"D:\tools\arcade\mame"))
 ZIP1942 = MAME / "roms" / "1942.zip"
 
 # A cut of `mame -listxml 1942` (0.177): names, sizes, CRCs and attributes - facts

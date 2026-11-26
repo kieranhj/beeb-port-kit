@@ -14,7 +14,7 @@ from pathlib import Path
 from tests import paths  # noqa: F401
 from beeb_port_kit.mame import records, runner
 
-MAME = Path(os.environ.get("MAME_DIR", r"C:\Users\khcon\OneDrive\Retro\Arcade\MAME"))
+MAME = Path(os.environ.get("MAME_DIR", r"D:\tools\arcade\mame"))
 LUA = Path(__file__).resolve().parents[2] / "template" / "tools" / "mame"
 ON = os.environ.get("BEEB_KIT_MAME_SMOKE") == "1" and (MAME / "roms" / "1942.zip").exists()
 
