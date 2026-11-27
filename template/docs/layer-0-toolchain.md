@@ -232,6 +232,35 @@ Re-run on jsbeeb 2.10.2: `verify_dynamic.mjs` on `game.ssd` (`B-DFS1.2`) and `ga
 watford ok, solidisk ok; `examples/vscroll`'s `verify_vscroll.mjs`, fixed the same day (`BUGS.md`
 #2), passes with every figure `docs/vertical-scroll.md` has. `probe_shot.mjs` was not re-run.
 
+## jsbeeb-mcp 4.7.0: jsbeeb 2.28.0, with the real-Master fixes (2026-11-27)
+
+`.mcp.json` says `jsbeeb-mcp@4.7.0`; npx resolved jsbeeb **2.28.0** under it (`npx -y
+jsbeeb-mcp@4.7.0 < /dev/null` once: the harnesses refused to run until it had, as designed, even
+with an unpinned 4.7.0 already in another cache - that one held jsbeeb 2.26.0, because jsbeeb-mcp
+depends on `jsbeeb ^2.25.0`). 2.28.0 carries the changes phX ran jsbeeb main for: a Master's MA7
+flip on odd raster lines, ULA writes `4 - p` texels early, and READ ADDRESS's INTRQ timed from a
+real Master (`../../docs/hardware-facts.md` section 11).
+
+Run on both pins, the same builds (`game`, `game-master`, the `-Shift 256` pair, `vscroll`):
+`run_suite.py`, 21 lines, **21 passed on 4.3.0 and 21 on 4.7.0**; the lib tests (`break_test`,
+`fz_test` B and Master, `model_stub_test`, `qdisc_test`, `sfx50_test` B and Master,
+`zx02stream_test` B and Master, `range_free_example`), **10 of 10 on each**. What moved, all on
+verdicts that still pass:
+
+- **Master field timing** (`verify_frame.mjs`, 300 fields): field lengths 39,934 / 39,936 / 39,938
+  cycles in 75 / 150 / 75 fields became 39,932 / 39,936 / 39,938 in 50 / 150 / 100, and the draw's
+  entry `hc` 73 / 75 became 72 / 74 / 76 - the rupture's fire lands a character differently. The
+  Model B's figures are identical.
+- **`JUNK=seed` on a Master**: the seeded checksums changed (`dc2bd85f...` -> `f57ecd54...`), each
+  still the same twice and different for another seed.
+- **1770** (`qdisc_test.mjs`): 164 reads, 0 wrong, the NMI's cycles a byte the same; whole-track
+  reads, seeks and the settle case move by under 30 cycles (506,809 -> 506,803 median).
+- `zx02stream_test`: the IRQ decoded 57 units where it had 54 (105 blocked by busy, not 108).
+- `model_stub_test`: the refusal stops at another PC in the MOS (`&E584` -> `&E460`).
+
+The MCP's tools: 4.7.0's `server.js` registers 4.3.0's 25 and one more, `inspect_hardware`;
+every tool a kit skill names is still there.
+
 ## Not done
 
 - An aligned switch into the rupture (`RuptAlign`); decision 3.

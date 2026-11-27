@@ -185,7 +185,7 @@ the header when you fork it.
    `bin/` or the PATH) and a C compiler once, for the vendored ZX02; `template/README.md` has the
    rest. `build/game.ssd` should boot in jsbeeb as `B-DFS1.2`.
 3. Copy `skills/` into the project's `.claude/skills/` (`skills/README.md`), and `template/.mcp.json`
-   pins the jsbeeb MCP the harnesses use (`jsbeeb-mcp@4.3.0`).
+   pins the jsbeeb MCP the harnesses use (`jsbeeb-mcp@4.7.0`, jsbeeb 2.28.0).
    For the Python half, `pip install -e py` (`py/README.md`).
 4. Have the agent write the proposal, using section 2.3's table, and take your first decisions.
 5. Layer 0.

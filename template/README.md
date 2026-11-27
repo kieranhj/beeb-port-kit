@@ -105,4 +105,4 @@ the next. `PLAN.md` here is seeded with them.
 | `examples/vscroll/` | the smooth VERTICAL scroll, play area first: its own `src/`, `build.ps1` and `tools/verify_vscroll.mjs`, and `tools/record_vscroll.mjs` + `check_vscroll.py`, the record/replay oracle (a Python model re-seeded from the port every pass) |
 | `docs/` | `decisions.md` (with its Status column), `done.md` (what has landed), `brief-TEMPLATE.md` (the shape of a layer-sized job after the layers), `layer-0-toolchain.md` (what was measured), `vertical-scroll.md` (the example, measured), `memory-map.md` |
 | `CLAUDE.md`, `PLAN.md`, `BUGS.md` | the working documents, seeded |
-| `.mcp.json` | the jsbeeb MCP, pinned to `jsbeeb-mcp@4.3.0`, so the emulator is a tool from the first session |
+| `.mcp.json` | the jsbeeb MCP, pinned to `jsbeeb-mcp@4.7.0` (jsbeeb 2.28.0, 2026-11-27), so the emulator is a tool from the first session |

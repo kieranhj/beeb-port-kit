@@ -1022,8 +1022,8 @@ order of importance:
    the first release where `cycles_run` reports what it ran, where a run after a breakpoint stop
    does not overrun, where `read_memory` can be pointed at a bank instead of inferred from `&F4`,
    and where `release_all_keys` and `keyboard_state` exist. `docs/hardware-facts.md` says which
-   notes apply only below it. **Pin the exact version** (`jsbeeb-mcp@4.3.0` in the template's
-   `.mcp.json`, since 2026-10-21; 4.0.0 from 2026-10-11): bare `jsbeeb-mcp` moves on its own, and
+   notes apply only below it. **Pin the exact version** (`jsbeeb-mcp@4.7.0` in the template's
+   `.mcp.json`, since 2026-11-27; 4.3.0 from 2026-10-21, 4.0.0 from 2026-10-11): bare `jsbeeb-mcp` moves on its own, and
    4.0.0 brought jsbeeb 2.x, which changed the key names and the type harnesses pass to `keyDown`.
    The template's headless harnesses load the jsbeeb **that pin** installed, so they measure on
    the MCP's emulator (`tools/jsbeeb_src.mjs`).
@@ -1034,6 +1034,12 @@ order of importance:
    every harness at main; phX's suite runs on both, a real-Master question is answered on main,
    and an oracle whose expected picture depends on the version keeps **one expected file per
    version** (the Bobs score 0 of 640 on the pin, which has no MA13 flip, and 640 of 640 on main).
+   **The kit's pin has since caught up**: `jsbeeb-mcp@4.7.0` (2026-11-27) brings jsbeeb 2.28.0,
+   which carries all three (its `video.js` flips MA7 on a Master's odd raster lines and shows ULA
+   writes `4 - p` texels early; `wd-fdc.js` times INTRQ from a real Master, #1852). Keep the second
+   jsbeeb for whatever main fixes next. **jsbeeb-mcp depends on `jsbeeb ^2.25.0`**, so the MCP pin
+   fixes jsbeeb only per install: the npx cache for the exact spec held 2.28.0 on 2026-11-27, an
+   unpinned 4.7.0 install a week earlier 2.26.0. Every harness prints the version it loaded; read it.
    `BUGS.md` lists what differs between the two.
 3. **The owner decides, the assistant builds.** Decisions are asked as numbered questions and
    answered before code; the answers go in `decisions.md`. Taste calls (a speed, a colour, an

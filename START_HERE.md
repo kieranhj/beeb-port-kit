@@ -6,8 +6,8 @@ A starter kit for porting games (C64, CPC, arcade) to the BBC Micro with a codin
 |---|---|
 | GitHub | https://github.com/kieranhj/beeb-port-kit (public) |
 | Local path | D:\beeb\mine\beeb-port-kit (moved from OneDrive\BEEB\Repos\beeb-port-kit in the 2026-11 tidy) |
-| Branch | master; on origin also phx-tools, takeaways-phx (both merged into master; no local copies) |
-| Last commit | 2026-11-26: Point at emulators and tools in D:\tools |
+| Branch | master (the only branch) |
+| Last commit | 2026-11-27: the docs pass, the private links dropped, jsbeeb-mcp 4.7.0 pinned |
 
 ## What's in here
 - `PORTING.md`: the playbook. `docs\`: measured facts and rules (e.g. toolchain-baron.md, build-portability.md).
@@ -35,10 +35,8 @@ A starter kit for porting games (C64, CPC, arcade) to the BBC Micro with a codin
   - `lib/ay2sn.6502` and `lib/unshrinkler.6502` have no kit runtime test, and their headers do not say so (lib/README's rule)
   - `py/tests/paths.py` and the other test defaults above; `test_baron_dbg`'s cross-drive error
   - beebgame is at `D:\beeb\third-party\beebgame`, which `template/tools/analyse.py`'s relative fallbacks do not reach: set `$BEEBGAME`
-  - `README.md` links 1942-beeb, which is a private repository
-  - jsbeeb-mcp 4.7.0 is on npm; the kit pins 4.3.0 (moving it is a decision, and the harnesses re-run)
+- 2026-11-27, after the pass: the links into 1942-beeb (a private repository) became plain citations, the game's name linking to its release page; the jsbeeb pin moved to `jsbeeb-mcp@4.7.0` (jsbeeb 2.28.0), the template's suite and the lib tests passing on both (`template\docs\layer-0-toolchain.md`); the merged `phx-tools` and `takeaways-phx` branches deleted from origin.
 - No PLAN/TODO at the top level; `template\PLAN.md` and `template\BUGS.md` are the template's own.
-- `phx-tools` and `takeaways-phx` can be deleted once you are happy (merged).
 
 ## See also
 - README.md, PORTING.md, skills\README.md, lib\README.md, py\README.md.

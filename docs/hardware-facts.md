@@ -1852,6 +1852,12 @@ again.*
   and main through `JSBEEB_SRC` pointed at a checkout's `src`) and answers a real-Master question
   on main; expected pictures can differ per version (its sine scrollers and Multi-FX carry one set
   for each). `phX/BUGS.md` header, `phX/CLAUDE.md` "Two jsbeeb".
+  **Since 2026-11-27 the kit's pin is `jsbeeb-mcp@4.7.0`, jsbeeb 2.28.0**, which carries all three
+  changes (read in its source: `video.js` XORs MA7 on a Master's odd raster lines and shows ULA
+  writes `4 - p` texels into the character, `wd-fdc.js` raises READ ADDRESS's INTRQ half a byte
+  after its last DRQ, #1852). The "pin only" facts above are now facts of jsbeeb 2.10.x, the old
+  pin; entries measured on 2.10.2 keep that label. The template's suite (21 lines) and the lib
+  tests (10) pass on both; what moved is in `template/docs/layer-0-toolchain.md`.
 - **A real Master's RAM powers up with junk, and the junk survives BREAK** (the entry above, from
   Paradroid): phX's fix disc behaved differently on each of KC's runs (three after a BREAK, one
   from cold power-on), so its harnesses take `JUNK=seed` (every RAM junk, a soft BREAK, then the

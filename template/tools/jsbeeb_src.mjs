@@ -16,7 +16,7 @@
 // So: resolve it, and PRINT THE VERSION on stderr, because a harness that cannot say
 // which emulator it measured with is not an instrument.
 //
-// And resolve THE PINNED ONE. `.mcp.json` pins the MCP (`jsbeeb-mcp@4.3.0`), and
+// And resolve THE PINNED ONE. `.mcp.json` pins the MCP (`jsbeeb-mcp@4.7.0`), and
 // the jsbeeb loaded here is the one in the npx cache holding exactly that
 // jsbeeb-mcp - so the harnesses measure on the emulator the MCP runs. This used to
 // take the highest jsbeeb in ANY cache, which is whatever an unpinned project last
