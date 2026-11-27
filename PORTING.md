@@ -27,11 +27,11 @@ measures instead of guessing. A human reader wants the one-page summary in
 [`docs/verification.md`](docs/verification.md), and the section at the end says how the three
 ports actually ran with Claude Code.
 
-The three ports are public and this document links into them for the worked examples:
-[paradroid-beeb](https://github.com/kieranhj/paradroid-beeb),
-[edge-beeb](https://github.com/kieranhj/edge-beeb) and
-[1942-beeb](https://github.com/kieranhj/1942-beeb), and so is the rebuild,
-[strykers-run](https://github.com/kieranhj/strykers-run). Their `docs/` directories are the long form of
+Two of the three ports are public and this document links into them for the worked examples:
+[paradroid-beeb](https://github.com/kieranhj/paradroid-beeb) and
+[edge-beeb](https://github.com/kieranhj/edge-beeb), and so is the rebuild,
+[strykers-run](https://github.com/kieranhj/strykers-run). 1942-beeb's repository is private,
+so its files are cited by name; the game is on [its release page](https://bitshifters.github.io/posts/prods/bs-1942.html). Their `docs/` directories are the long form of
 everything here. A game with no source - an arcade ROM, or any binary you can only run under
 emulation - also wants [`docs/arcade-porting.md`](docs/arcade-porting.md).
 
@@ -237,7 +237,7 @@ and `docs/hardware-facts.md` the evidence - a port that got this wrong hung on r
 **On a Master there is a third answer: own the 1770 yourself.** 1942 loads through the DFS at
 boot only, then calls `OSBYTE 140` like a load-once game - and every later load, at every stage
 seam, goes through its own disc driver (`lib/qdisc.6502`, from scarybeasts' quicdisc): the WD1770
-driven direct, NMI-fed at 35 cycles a byte, non-blocking, with the catalogue cached at boot. So
+driven direct, NMI-fed at about 36 cycles a byte, non-blocking, with the catalogue cached at boot. So
 the filing system's workspace is freed as if the game never loaded again, the game keeps its
 interrupts and its rupture running through a load (a seam holds the picture 0.36 s with the sound
 playing), and a rationed background read during play becomes possible (1942's bomber and its
@@ -343,7 +343,7 @@ layers' code. 1942 wrote 36 briefs, one per job, before the job and finished aft
 
 The brief is committed before the code, which is what lets a job interrupted half way - a session
 limit, an overnight run - be resumed from its named step rather than reconstructed.
-[1942's boss-as-background brief](https://github.com/kieranhj/1942-beeb/blob/master/docs/brief-boss-as-background.md)
+1942's boss-as-background brief
 is a complete one, proposal to "what landed".
 
 ### 3.2 Decisions have a lifecycle
@@ -1022,8 +1022,8 @@ order of importance:
    the first release where `cycles_run` reports what it ran, where a run after a breakpoint stop
    does not overrun, where `read_memory` can be pointed at a bank instead of inferred from `&F4`,
    and where `release_all_keys` and `keyboard_state` exist. `docs/hardware-facts.md` says which
-   notes apply only below it. **Pin the exact version** (`jsbeeb-mcp@4.3.0` in the template's
-   `.mcp.json`, since 2026-10-21; 4.0.0 from 2026-10-11): bare `jsbeeb-mcp` moves on its own, and
+   notes apply only below it. **Pin the exact version** (`jsbeeb-mcp@4.7.0` in the template's
+   `.mcp.json`, since 2026-11-27; 4.3.0 from 2026-10-21, 4.0.0 from 2026-10-11): bare `jsbeeb-mcp` moves on its own, and
    4.0.0 brought jsbeeb 2.x, which changed the key names and the type harnesses pass to `keyDown`.
    The template's headless harnesses load the jsbeeb **that pin** installed, so they measure on
    the MCP's emulator (`tools/jsbeeb_src.mjs`).
@@ -1034,6 +1034,12 @@ order of importance:
    every harness at main; phX's suite runs on both, a real-Master question is answered on main,
    and an oracle whose expected picture depends on the version keeps **one expected file per
    version** (the Bobs score 0 of 640 on the pin, which has no MA13 flip, and 640 of 640 on main).
+   **The kit's pin has since caught up**: `jsbeeb-mcp@4.7.0` (2026-11-27) brings jsbeeb 2.28.0,
+   which carries all three (its `video.js` flips MA7 on a Master's odd raster lines and shows ULA
+   writes `4 - p` texels early; `wd-fdc.js` times INTRQ from a real Master, #1852). Keep the second
+   jsbeeb for whatever main fixes next. **jsbeeb-mcp depends on `jsbeeb ^2.25.0`**, so the MCP pin
+   fixes jsbeeb only per install: the npx cache for the exact spec held 2.28.0 on 2026-11-27, an
+   unpinned 4.7.0 install a week earlier 2.26.0. Every harness prints the version it loaded; read it.
    `BUGS.md` lists what differs between the two.
 3. **The owner decides, the assistant builds.** Decisions are asked as numbered questions and
    answered before code; the answers go in `decisions.md`. Taste calls (a speed, a colour, an
@@ -1126,13 +1132,13 @@ the third:
   the artist pipeline and the argument for it.
 - [Edge Grinder `docs/performance.md`](https://github.com/kieranhj/edge-beeb/blob/master/docs/performance.md):
   four optimisations costed, three of them net losses.
-- [1942 `docs/arcade-facts.md`](https://github.com/kieranhj/1942-beeb/blob/master/docs/arcade-facts.md):
+- 1942 `docs/arcade-facts.md`:
   an arcade original measured out of MAME, section by section, with the traps in the instrument.
-- [1942 `docs/performance.md`](https://github.com/kieranhj/1942-beeb/blob/master/docs/performance.md):
+- 1942 `docs/performance.md`:
   every cycle and byte figure, each labelled MEASURED, COUNTED or PROJECTED, and what was rejected
   with the number that rejected it.
-- [1942 `docs/brief-boss-as-background.md`](https://github.com/kieranhj/1942-beeb/blob/master/docs/brief-boss-as-background.md)
-  and [`docs/report-ram-2026-10-06.md`](https://github.com/kieranhj/1942-beeb/blob/master/docs/report-ram-2026-10-06.md):
+- 1942 `docs/brief-boss-as-background.md`
+  and `docs/report-ram-2026-10-06.md`:
   a brief from proposal to "what landed", and an overnight RAM hunt's morning report.
 - [Stryker's Run `docs/step2-layer4-costing.md`](https://github.com/kieranhj/strykers-run/blob/main/docs/step2-layer4-costing.md): 50 Hz
   modelled field by field from measured passes before it was built, and set aside; the options

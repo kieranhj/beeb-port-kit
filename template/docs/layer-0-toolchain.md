@@ -2,13 +2,13 @@
 
 ## What the template proves
 
-Every piece of the beeb-port-kit runs once, in one 1,213-byte program (1,036 before the two
+Every piece of the beeb-port-kit runs once, in one program (1,213 bytes then, 1,214 on 2026-11-27) (1,036 before the two
 palettes came in, later the same day), and the result was measured in jsbeeb (`B-DFS1.2`; the
 `MASTER=1` build on `Master`) rather than looked at:
 
 | Piece | Where | Proof |
 |---|---|---|
-| `boot_stamp.6502` | `INFO` and `!BOOT`, both assembled at `&7E00` (the RELEASE stub at `&0900`) | jsbeeb, 2026-09-11, both models: the DEV disc boots `*BASIC` / `CLS` / `*TYPE INFO` / `*RUN Game` and the file prints `beeb-port-kit template DEV build` / `BUILD 11 Sep 2026 22:10:18+`; `*TYPE INFO` at a BASIC prompt prints the same two lines (DFS 1.20), the `MASTER=1` build adds `MASTER: Master 128 build`, and the RELEASE disc (option 2) is *RUN: its stub prints `beeb-port-kit template` / `template v0.0 2026-09-07` / `BUILD ...`, byte for byte what its `INFO` holds, then runs the game |
+| `boot_stamp.6502` | `INFO` assembled at `&7E00`; `!BOOT` at `&0900` (a `*RUN` stub on every build since the `*EXEC` branch went; the DEV boot below is the old two-shape boot, kept as history) | jsbeeb, 2026-09-11, both models: the DEV disc boots `*BASIC` / `CLS` / `*TYPE INFO` / `*RUN Game` and the file prints `beeb-port-kit template DEV build` / `BUILD 11 Sep 2026 22:10:18+`; `*TYPE INFO` at a BASIC prompt prints the same two lines (DFS 1.20), the `MASTER=1` build adds `MASTER: Master 128 build`, and the RELEASE disc (option 2) is *RUN: its stub prints `beeb-port-kit template` / `template v0.0 2026-09-07` / `BUILD ...`, byte for byte what its `INFO` holds, then runs the game |
 | `loader.6502` + `zx02depack.6502` | `PANEL` staged at `&3000`, unpacked to `&4A00` | `&4A00` read back after boot, 2,560 bytes, **identical to `src/data/panel.bin`** (md5 `480a1d5dda14e04ee9eee9637b9983e1`); `zxdst` left at `&5400`. Both models: `B-DFS1.2` and, with the `MASTER=1` disc, `Master` |
 | `make_disc.py` on `dfs.py` / `zx02.py` | `build/game.ssd`, 2,560 bytes (2,304 before `INFO`), **unpadded** (jsbeeb needs no padding since its 1.9.0; booted on both models through the MCP to check, 2026-09-07) | `PANEL` 2,560 -> 79 bytes via `zx02.exe`, round-tripped through `zx02.decompress`; catalogue load/exec rewritten to `&3000`; layout `!BOOT`, `INFO`, `Game`, `PANEL`; 2,560-byte image, 204,800 padded. The overlap check refuses a stream over its output |
 | `irq.6502` | IRQ1V owned, CA1 + T1 | the field counter climbs by exactly 100 in 3,993,600 cycles |
@@ -151,7 +151,8 @@ from the request**, the kit's rule again). `scroll` 0 -> 200 in 50 fields of X.
 - The zero-page slots no longer have to be declared before the file that uses them: a
   forward-referenced zero-page symbol still assembles as zero page (measured). BeebASM's
   pass-1 sizing trap is gone with it.
-- Code `&1900-&1D39` (1,081 bytes; 1,132 under `MASTER=1`), 4,807 free to `&3000`.
+- Code `&1900-&1DBE` (1,214 bytes; 1,267 under `MASTER=1`), 4,674 free to `&3000` (2026-11-27,
+  Baron 0.6.0: read the `CODE` line of `build/game.lst`; 1,081 / 1,132 when this layer closed).
   `build.ps1` and `tools/build.sh` both run, both builds. (1,213 bytes before the ZX0 -> ZX02
   change, 1,087 before the zero-page allocator took the boot-time wipe loop with it.)
 - **Zero page is Baron's to allocate**, from a pool of `&00-&8F`: seventeen variables that took
@@ -230,6 +231,35 @@ Re-run on jsbeeb 2.10.2: `verify_dynamic.mjs` on `game.ssd` (`B-DFS1.2`) and `ga
 (`Master`) both `{"fields":100,"frames":50,"scrollIdle":0,"scrollAfterX":200}`; `boards_check.mjs`
 watford ok, solidisk ok; `examples/vscroll`'s `verify_vscroll.mjs`, fixed the same day (`BUGS.md`
 #2), passes with every figure `docs/vertical-scroll.md` has. `probe_shot.mjs` was not re-run.
+
+## jsbeeb-mcp 4.7.0: jsbeeb 2.28.0, with the real-Master fixes (2026-11-27)
+
+`.mcp.json` says `jsbeeb-mcp@4.7.0`; npx resolved jsbeeb **2.28.0** under it (`npx -y
+jsbeeb-mcp@4.7.0 < /dev/null` once: the harnesses refused to run until it had, as designed, even
+with an unpinned 4.7.0 already in another cache - that one held jsbeeb 2.26.0, because jsbeeb-mcp
+depends on `jsbeeb ^2.25.0`). 2.28.0 carries the changes phX ran jsbeeb main for: a Master's MA7
+flip on odd raster lines, ULA writes `4 - p` texels early, and READ ADDRESS's INTRQ timed from a
+real Master (`../../docs/hardware-facts.md` section 11).
+
+Run on both pins, the same builds (`game`, `game-master`, the `-Shift 256` pair, `vscroll`):
+`run_suite.py`, 21 lines, **21 passed on 4.3.0 and 21 on 4.7.0**; the lib tests (`break_test`,
+`fz_test` B and Master, `model_stub_test`, `qdisc_test`, `sfx50_test` B and Master,
+`zx02stream_test` B and Master, `range_free_example`), **10 of 10 on each**. What moved, all on
+verdicts that still pass:
+
+- **Master field timing** (`verify_frame.mjs`, 300 fields): field lengths 39,934 / 39,936 / 39,938
+  cycles in 75 / 150 / 75 fields became 39,932 / 39,936 / 39,938 in 50 / 150 / 100, and the draw's
+  entry `hc` 73 / 75 became 72 / 74 / 76 - the rupture's fire lands a character differently. The
+  Model B's figures are identical.
+- **`JUNK=seed` on a Master**: the seeded checksums changed (`dc2bd85f...` -> `f57ecd54...`), each
+  still the same twice and different for another seed.
+- **1770** (`qdisc_test.mjs`): 164 reads, 0 wrong, the NMI's cycles a byte the same; whole-track
+  reads, seeks and the settle case move by under 30 cycles (506,809 -> 506,803 median).
+- `zx02stream_test`: the IRQ decoded 57 units where it had 54 (105 blocked by busy, not 108).
+- `model_stub_test`: the refusal stops at another PC in the MOS (`&E584` -> `&E460`).
+
+The MCP's tools: 4.7.0's `server.js` registers 4.3.0's 25 and one more, `inspect_hardware`;
+every tool a kit skill names is still there.
 
 ## Not done
 

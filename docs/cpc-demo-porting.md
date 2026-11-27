@@ -745,7 +745,7 @@ so phX converts **offline** (the kit's `template/tools/music_extract.py`, `music
   envelope once a field cannot work: the sawtooth repeats at the tone's own audio rate.
 - **The bass channel by section** (decision 65): measured as the lowest audible tone per frame
   over every tune, tune 1's bass moves from A to B at row 4,159 (where A starts a 7-step arpeggio
-  glitch) and tune 3's from B to A at 13,176. `BASS_SECTIONS` in the converter holds the
+  glitch) and tune 3's from B to A at 13,176. `bass_sections` in the converter's JSON config (`template/tools/music_config_example.json`) holds the
   boundaries; each section converts alone with the chip state carried across.
 - **WAVs for the owner's ear**: the AY as it plays (envelope included) and the SN as the BBC will,
   the whole stream in music time with the gaps silent. The bass and drum rules were settled

@@ -4,7 +4,7 @@ check_decisions.py -- a port's docs/decisions.md table holds together.
     python -m beeb_port_kit.check_decisions docs/decisions.md          report; exit 1 on a problem
     python -m beeb_port_kit.check_decisions docs/decisions.md --fix    repair what it safely can
 
-From 1942-beeb's `tools/check_decisions.py` (https://github.com/kieranhj/1942-beeb), made generic:
+From 1942-beeb's `tools/check_decisions.py` (a private repository), made generic:
 the file is an argument, the column count is read off the header row instead of being written in,
 and a `Status` column, when the table has one, is checked against the lifecycle in the template's
 `docs/decisions.md` (OPEN / PROPOSED / TAKEN / AGREED / SUPERSEDED by N / REJECTED).

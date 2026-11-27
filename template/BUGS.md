@@ -6,7 +6,7 @@ ruled out. Index first, detail below.
 | # | Status | Summary |
 |---|---|---|
 | 1 | FIXED | Every T1 fire alternated by ~24 cycles between frame-lock take and non-take fields: the take ran before the T1 restart in `rupt_vsync` |
-| 2 | OPEN | `examples/vscroll/tools/verify_vscroll.mjs` throws on jsbeeb 2.3.1 and later: it passes numeric key codes, not `keys()` |
+| 2 | FIXED | `examples/vscroll/tools/verify_vscroll.mjs` threw on jsbeeb 2.3.1 and later: it passed numeric key codes, not `keys()` |
 | 3 | OPEN | Master build only: a BREAK mid-run leaves the tape filing system selected - SHIFT+BREAK does not reboot the disc ("Searching / Bad command") and after a plain BREAK `*CAT` hangs |
 
 <!--

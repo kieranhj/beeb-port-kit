@@ -36,8 +36,8 @@ these was found by a second emulator or by hardware, after jsbeeb had said it wa
 | | Master MA13 address flip | palette / R8 writes early | 1770 timings | ACCCON D below `&3000` | monitor (black clamp, sync) |
 |---|---|---|---|---|---|
 | **real Master** | MA6 every other character, MA7 too on alternate lines | `&FE21` about a MODE 2 pixel early; R8 part of a character early | READ ADDRESS's INTRQ at once after byte 6 | reads HAZEL | Sony clamps black in the back porch and loses sync on a frame ending on a 2-character line; the CUB bends |
-| **jsbeeb pin** (the MCP's, 2.10.2) | none | at the character written | READ ADDRESS's INTRQ 48 us or more late; tracks skewed ~3 sectors | HAZEL | none |
-| **jsbeeb main** (2.22.x, `JSBEEB_SRC`) | modelled (#1859) | `4 - p` texels early (#1868) | timed from a real Master (#1860) | HAZEL | none |
+| **jsbeeb 2.10.2** (the pin to 2026-11-27) | none | at the character written | READ ADDRESS's INTRQ 48 us or more late; tracks skewed ~3 sectors | HAZEL | none |
+| **jsbeeb 2.28.0** (the pin since 2026-11-27; main from 2.22.x) | modelled (#1859) | `4 - p` texels early (#1868) | timed from a real Master (#1860) | HAZEL | none |
 | **beebjit** | MA6 only | `&FE20` a little early (test B) | its own drive timing (phX's load margins differ) | - | none |
 | **b2** | none | - | - | HAZEL | none |
 | **b-em** (not used) | - | - | - | wrong | none |

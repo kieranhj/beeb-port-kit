@@ -1,6 +1,6 @@
 ---
 name: beeb-identical-build
-description: Prove that a change meant to be mechanical left the BBC Micro port's binary untouched - by comparing disc images and catalogue files byte for byte - or, where addresses legitimately moved, that no instruction was added, removed or reordered, by diffing the two beebasm listings reduced to opcode streams. Use when splitting a source file, reordering includes, changing the build script, widening a table, relocating data, or any change whose commit message wants to say "byte-identical".
+description: Prove that a change meant to be mechanical left the BBC Micro port's binary untouched - by comparing disc images and catalogue files byte for byte - or, where addresses legitimately moved, that no instruction was added, removed or reordered, by diffing the two assembler listings (Baron's `-v`) reduced to opcode streams. Use when splitting a source file, reordering includes, changing the build script, widening a table, relocating data, or any change whose commit message wants to say "byte-identical".
 ---
 
 # Byte-identical build and listing-stream diff
@@ -11,7 +11,7 @@ must be proved to have done nothing else. Both are faster than the oracle and, f
 change, stronger.
 
 **Baseline:** build the OLD tree first and keep its image and listing somewhere the new build will not overwrite
-**Always differs:** whatever carries the assembly time - `INFO` (the kit's build stamp as a disc file) and, in a `*RUN`-boot release, the `!BOOT` stub that prints its own copy - so compare per file, not per image, when it does
+**Always differs:** whatever carries the assembly time - `INFO` (the kit's build stamp as a disc file) and the `!BOOT` stub that prints its own copy (every template build; a release-only shape in older ports) - so compare per file, not per image, when it does
 **Listing:** `build/<NAME>.lst`, from the assembler's `-v`
 
 ## Steps
@@ -37,7 +37,7 @@ change, stronger.
 4. **If they differ only where they should, compare per file.** Edge Grinder's `!BOOT` carries
    the assembly time and a DEV stamp, so its disc always differs there. The kit template's
    stamp is `INFO`, a disc file, and carries the last commit's time, so two builds of one
-   commit are identical images, and a difference in `INFO` (or in a release `!BOOT`, whose stub
+   commit are identical images, and a difference in `INFO` (or in `!BOOT`, whose stub
    prints the same bytes) means the stamps differ. Pin the time with `SOURCE_DATE_EPOCH` to
    take it out of the comparison. For the per-file check:
 
