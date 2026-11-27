@@ -4,7 +4,7 @@
 board, or anything you can run under an emulator** - distilled from three ports that shipped:
 [Paradroid](https://github.com/kieranhj/paradroid-beeb) (C64, Model B, 2026-08),
 [Edge Grinder](https://github.com/kieranhj/edge-beeb) (C64, Master 128, 2026-09) and
-[1942](https://github.com/kieranhj/1942-beeb) (Capcom arcade, Master 128, 2026-09-07 to 10-23).
+[1942](https://bitshifters.github.io/posts/prods/bs-1942.html) (Capcom arcade, Master 128, 2026-09-07 to 10-23).
 All three were written by Claude Code with a human directing, reviewing, playing and deciding.
 The first took a month. The second, reusing the first's method, took a week. The third had no
 source at all - only the arcade ROM, running in MAME - and took seven weeks, the first three at

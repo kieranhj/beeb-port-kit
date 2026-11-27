@@ -27,11 +27,11 @@ measures instead of guessing. A human reader wants the one-page summary in
 [`docs/verification.md`](docs/verification.md), and the section at the end says how the three
 ports actually ran with Claude Code.
 
-The three ports are public and this document links into them for the worked examples:
-[paradroid-beeb](https://github.com/kieranhj/paradroid-beeb),
-[edge-beeb](https://github.com/kieranhj/edge-beeb) and
-[1942-beeb](https://github.com/kieranhj/1942-beeb), and so is the rebuild,
-[strykers-run](https://github.com/kieranhj/strykers-run). Their `docs/` directories are the long form of
+Two of the three ports are public and this document links into them for the worked examples:
+[paradroid-beeb](https://github.com/kieranhj/paradroid-beeb) and
+[edge-beeb](https://github.com/kieranhj/edge-beeb), and so is the rebuild,
+[strykers-run](https://github.com/kieranhj/strykers-run). 1942-beeb's repository is private,
+so its files are cited by name; the game is on [its release page](https://bitshifters.github.io/posts/prods/bs-1942.html). Their `docs/` directories are the long form of
 everything here. A game with no source - an arcade ROM, or any binary you can only run under
 emulation - also wants [`docs/arcade-porting.md`](docs/arcade-porting.md).
 
@@ -343,7 +343,7 @@ layers' code. 1942 wrote 36 briefs, one per job, before the job and finished aft
 
 The brief is committed before the code, which is what lets a job interrupted half way - a session
 limit, an overnight run - be resumed from its named step rather than reconstructed.
-[1942's boss-as-background brief](https://github.com/kieranhj/1942-beeb/blob/master/docs/brief-boss-as-background.md)
+1942's boss-as-background brief
 is a complete one, proposal to "what landed".
 
 ### 3.2 Decisions have a lifecycle
@@ -1126,13 +1126,13 @@ the third:
   the artist pipeline and the argument for it.
 - [Edge Grinder `docs/performance.md`](https://github.com/kieranhj/edge-beeb/blob/master/docs/performance.md):
   four optimisations costed, three of them net losses.
-- [1942 `docs/arcade-facts.md`](https://github.com/kieranhj/1942-beeb/blob/master/docs/arcade-facts.md):
+- 1942 `docs/arcade-facts.md`:
   an arcade original measured out of MAME, section by section, with the traps in the instrument.
-- [1942 `docs/performance.md`](https://github.com/kieranhj/1942-beeb/blob/master/docs/performance.md):
+- 1942 `docs/performance.md`:
   every cycle and byte figure, each labelled MEASURED, COUNTED or PROJECTED, and what was rejected
   with the number that rejected it.
-- [1942 `docs/brief-boss-as-background.md`](https://github.com/kieranhj/1942-beeb/blob/master/docs/brief-boss-as-background.md)
-  and [`docs/report-ram-2026-10-06.md`](https://github.com/kieranhj/1942-beeb/blob/master/docs/report-ram-2026-10-06.md):
+- 1942 `docs/brief-boss-as-background.md`
+  and `docs/report-ram-2026-10-06.md`:
   a brief from proposal to "what landed", and an overnight RAM hunt's morning report.
 - [Stryker's Run `docs/step2-layer4-costing.md`](https://github.com/kieranhj/strykers-run/blob/main/docs/step2-layer4-costing.md): 50 Hz
   modelled field by field from measured passes before it was built, and set aside; the options

@@ -27,7 +27,7 @@
 \ *	A port that only wants raw sectors takes the first two.
 \ *
 \ *	WHERE IT CAME FROM.
-\ *	  The 1942 port (github.com/kieranhj/1942-beeb), src/lib/qdisc.6502,
+\ *	  The 1942 port (1942-beeb, a private repository), src/lib/qdisc.6502,
 \ *	  src/lib/qdisc_init.6502, src/qdcfg.6502 - every seam load of that
 \ *	  game from 2026-09-24 to v1.0, and its rationed background reads
 \ *	  (bgread.6502) during play.

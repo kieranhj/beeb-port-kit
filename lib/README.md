@@ -3,7 +3,7 @@
 Eight Baron includes (plain 6502, NMOS) that were identical or near-identical between the
 [Paradroid](https://github.com/kieranhj/paradroid-beeb) and
 [Edge Grinder](https://github.com/kieranhj/edge-beeb) ports, made generic once, and five more
-from the third port, [1942](https://github.com/kieranhj/1942-beeb), a Master-only game that
+from the third port, [1942](https://bitshifters.github.io/posts/prods/bs-1942.html), a Master-only game that
 kept reading the disc after its boot: its own 1770 driver (four files) and BREAK-clears-RAM;
 then from the fourth, [Stryker's Run](https://github.com/kieranhj/strykers-run) (an original
 rebuilt from its disassembly, optimised for the Master, then taken down to a Model B), the
