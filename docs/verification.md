@@ -1,10 +1,10 @@
 # Verification: the measuring and checking procedures
 
-Nineteen procedures, numbered so a reader can pick one by number. Procedures 1-15 give the
+Twenty-three procedures, numbered so a reader can pick one by number. Procedures 1-15 give the
 manual route first - what to do by hand in [jsbeeb](https://bbc.xania.org), b2 or beebjit - and
 then, in a short sub-block, the same thing as calls to the jsbeeb MCP server (`jsbeeb-mcp` on npm,
 used from Claude Code). Nothing in the MCP block is needed to follow the manual one. Procedures
-16-19 are **headless**: Node harnesses that drive jsbeeb's `MachineSession` directly, hook the
+16-23 are **headless**: Node harnesses that drive jsbeeb's `MachineSession` directly, hook the
 CPU, check a model and return an exit code - the form a check takes once it has to run on every
 build, unattended, and be believed. "Headless harnesses", before them, is the skeleton they share.
 
@@ -13,7 +13,7 @@ Master (2026-09-07 to 10-23) ended with 148 headless command lines run ten at a 
 build, and most of what it learned about verification is about making that suite **believable**:
 an oracle that answers zeros with exit 0 (its `BUGS.md` #9), a harness that echoes the stage it
 asked for (#39), a debug key that repaired the corruption the real path made (#35), a run that
-never pressed a key (#31). Those lessons are procedures 16-19 and the rules in "Headless
+never pressed a key (#31). Those lessons are procedures 16-23 and the rules in "Headless
 harnesses".
 
 Every procedure here was used more than once across the two ports, and most of them were learned
@@ -673,12 +673,13 @@ reorder of includes. Edge Grinder's
 
 ```bash
 cmp build-old/EDGE.SSD build/EDGE.SSD
-python - <<'EOF'
-# extract 'Edge' and 'BANK0' from each catalogue and compare
-EOF
+python -m beeb_port_kit.dfs compare build-old/EDGE.SSD build/EDGE.SSD --ignore '!BOOT'
 ```
 
-Neither repo ships the extraction as a tool; both did it inline. Edge Grinder's later layers use
+Neither port shipped the extraction as a tool; both did it inline. The kit does (2026-09-11):
+`python -m beeb_port_kit.dfs compare A.ssd B.ssd [--ignore NAME]...` prints both SHA256s, then
+"identical images" or each file that differs, and exits 0 when every file not ignored matches
+(`py/beeb_port_kit/dfs.py`). Edge Grinder's later layers use
 the same check on the *data* side - "every existing output is byte for byte untouched" caught a
 28-byte move in every sprite bank when two flash tables were put in the other order (decision 63).
 
@@ -1179,14 +1180,16 @@ Recorded so the next port does not assume they are filled:
 - Edge Grinder has no redraw oracle (procedure 3). Its model oracles cover two static screens.
 - Neither PORT checks in the listing-stream reducer (procedure 13) or the catalogue extractor
   (procedure 12); both were done inline. The kit ships the reducer now (`py/beeb_port_kit/listing.py`,
-  2026-09-07); the catalogue extractor is still inline.
+  2026-09-07) and the catalogue comparison (`python -m beeb_port_kit.dfs compare`, 2026-09-11).
 - Paradroid's headless A/B script (procedure 14) survives only as a memory note. The A/B pair
   harness it wanted ships since 2026-10-25 (procedure 20, from Stryker's Run); until then this
   entry said none did.
-- The headless suite is jsbeeb-only. b2, b-em and real hardware are still checked by hand
+- The headless suite is jsbeeb-only; beebjit has a headless screenshot (`template/tools/beebjit_shot.py`),
+  but b2 and real hardware are still checked by hand
   (procedure 11), and 1942's hardware-only findings - the 1770's head settle, the drive's step
   rate, BREAK - were found by playing on a Master, not by an oracle.
-- The 8K-wrap ring is measured on one or two emulators and on no hardware (procedure 11). The
+- The 8K-wrap ring is measured on one or two emulators and never in isolation on hardware
+  (procedure 11); Edge Grinder's titles stand on it and its WIP has run on a real Master. The
   mid-frame shadow switch and the display below `&3000` have been seen on real Masters since
   (phX's hardware-test disc, tests A and I); a Model B's equivalents have not.
 - Procedure 9's BASIC loop is reconstructed from the doc's description of the method, not

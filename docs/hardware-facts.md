@@ -15,7 +15,8 @@ the primary instrument, with b-em and b2 as cross-checks and a real Master 128 w
 are the ports' own; a fact whose write-up carries no date is marked with the layer it came from.
 
 A few entries carry a third source: **1942** (BBC Master 128, September 2026), the first port built
-*with* this kit rather than distilled into it. It is unpublished, so those entries name the layer
+*with* this kit rather than distilled into it. Its repository is private (the game was released
+on 2026-10-23), so those entries name the layer
 and the measurement rather than a link, and they say when the kit re-ran the check itself.
 
 A fourth source is **Stryker's Run** ([strykers-run](https://github.com/kieranhj/strykers-run),
@@ -27,16 +28,18 @@ the entry says otherwise.
 
 A fifth source is two **Amstrad CPC demos** by Vanity, ported in November 2026: **Isometrikum**
 (Model B + 32K sideways RAM and the Master, stock and VideoNuLA colour sets; then crunched to a
-7,582-byte executable) and **Square Roots** (the same, built overnight from the first). Both are
-unpublished (the originals are not ours to redistribute), so entries cite their paths
+7,582-byte executable) and **Square Roots** (the same, built overnight from the first). Their
+repositories are private (the originals are not ours to redistribute), so entries cite their paths
 (`isometrikum/docs/layer-3-display.md`). Their measurements are on jsbeeb 2.10.2 through
-jsbeeb-mcp 4.3.0, models `B-DFS1.2` and `Master`; **neither has been seen on b2, real hardware or
-a real VideoNuLA yet**, and the entries say emulator-only. `docs/cpc-demo-porting.md` is the guide.
+jsbeeb-mcp 4.3.0, models `B-DFS1.2` and `Master`. Both went out as Bitshifters WIPs (Isometrikum
+2026-11-07, Square Roots 2026-11-08) and **their Master builds have run on KC's real Master 128**;
+**neither has been seen on a real Model B or a real VideoNuLA**, and the entries that depend on
+those say emulator-only. `docs/cpc-demo-porting.md` is the guide.
 
 A sixth source is **phX** (Condense, CPC 6128, 2018; ported to the **Master 128 only**, November
 2026): a multi-part, multi-load, cycle-exact raster demo whose BBC side drives the 6845 at its knife
 edges (one-scanline frames, RVI, mid-line palette, mode and shadow switches) and loads its
-double-sided disc in four windows behind static screens with its own 1770 driver. It is unpublished (cited by path,
+double-sided disc in four windows behind static screens with its own 1770 driver. Its repository is private (cited by path,
 `phX/docs/layer-3-6845.md`); its measurements are on jsbeeb 2.10.2 (the MCP's pin), jsbeeb main
 2.21.1 and 2.22.1 (see the version note in §11), beebjit, and **KC's two real Master 128s** - the
 original with a Sony RGB CRT and a Cherry Master with a CUB RGB CRT - through a hardware-test disc
@@ -280,7 +283,8 @@ the comments in the listing are the specification).
   `&18`, R7 `&1F`; 39 rows in all, as the one 25-row frame was), driven by User VIA T1 firing three
   times a field, each fire re-armed from T2's count. jsbeeb models the Hitachi part's latch.
   Measured: 2026-10-23, jsbeeb 2.10.2 (`tools/rupture.mjs`: every CRTC and ACCCON write by the
-  6845's own counters); KC saw the rupture right on b2 2026-10-23; real hardware not yet.
+  6845's own counters); KC saw the rupture right on b2 2026-10-23, and the Master release
+  (2026-10-24) has since run on a real Master 128.
   [strykers-run BUGS.md #15](https://github.com/kieranhj/strykers-run/blob/main/BUGS.md), [decision 67](https://github.com/kieranhj/strykers-run/blob/main/docs/decisions.md)
 
 ### The 6845's knife edges on a Master (phX)
@@ -681,8 +685,8 @@ Measured: 2026-09-04, jsbeeb (the 10K case independently in Paradroid's Layer 3)
   this way through the whole demo, played on KC's real Master. `phX/CLAUDE.md` Traps.
 - **Never set ACCCON bits 5-7 (TST, IFJ, IRR).** jsbeeb ignores them, so a stray value there
   passes every emulator check; what a real Master does with them was not observed (phX's
-  analyser draw once wrote CRTC R0 values into ACCCON). phX's `tools/acccon_watch.mjs` checks every
-  ACCCON write over the whole demo. `phX/CLAUDE.md`
+  analyser draw once wrote CRTC R0 values into ACCCON). phX's `tools/acccon_watch.mjs` (the kit's
+  `template/tools/acccon_watch.mjs`, whose header gives what each bit does) checks every ACCCON write over the whole demo. `phX/CLAUDE.md`
   Traps (B7 step 0).
 - **A late frame flipped mid-field shears sprites, never a double-buffered scrolling background.**
   Both buffers hold the same level bytes at the same addresses, so a flip part way down the field
@@ -722,7 +726,8 @@ Measured: 2026-09-04, jsbeeb (the 10K case independently in Paradroid's Layer 3)
   text code at `&8000` on that basis. A game that changes mode during play, or keeps the MOS's
   VDU driver running for text, has `&81`-`&87` and `&89`-`&8E`: 3,328 bytes. It can use page
   `&88` from `&8830`, and `&8F` if it never defines characters.
-  **Not measured, and each could move the map**: real hardware; MOS 3.5; ADFS and MMFS; any
+  **Not measured, and each could move the map**: real hardware (1942's use of it plays on a real
+  Master 128, but the map was not re-measured there); MOS 3.5; ADFS and MMFS; any
   user-defined character other than 224; the soft-key buffer's full length. **Two traps in the
   measurement**: a fill over page `&80` corrupts the key buffer, so a later `*KEY` fails with "Bad
   key" (test keys on a fresh machine first). jsbeeb's `run_until_prompt` also stops at BASIC's
@@ -773,7 +778,8 @@ Measured: 2026-09-04, jsbeeb (the 10K case independently in Paradroid's Layer 3)
   MODE 7. The OSFILE-load, `*CAT` and soft-BREAK figures match 1942-beeb's independent run the
   same day byte for byte (1942-beeb `docs/hazel.md`, 20 OSFILE loads over its own disc). Channels,
   saves and deletes are this run's alone.
-  **Not covered, and each could move the map:** real hardware; **MOS 3.5** - pop-beeb 1.2 moved off
+  **Not covered, and each could move the map:** real hardware (1942's `&C400-&D9FF` plays on a
+  real Master 128, but the map was not re-measured there); **MOS 3.5** - pop-beeb 1.2 moved off
   `&DA` for "DFS versions in MOS 3.5+" and pokes `&DAD3`/`&DAD4` to keep DFS 2.45 believing it is
   active (`disc/readme.txt`, `pop-beeb.asm`); **MMFS** - pop-beeb guards `&DAC0` because "Can't use
   page `&DBxx` with MMFS FFS"; ADFS; writes through open channels. [pop-beeb](https://github.com/kieranhj/pop-beeb)
@@ -827,6 +833,12 @@ Measured: 2026-09-04, jsbeeb (the 10K case independently in Paradroid's Layer 3)
   next port: put real hardware in the loop at the first layer that touches the disc, the CRTC or
   BREAK, not at release** - 1942's first real-hardware play was day 22 of 47.
   Reported: KC, real Master 128, 2026-09-28 to 10-23.
+- **Every build since that went out as a release or a Bitshifters WIP has run on a real Master
+  128**: Edge Grinder (WIP 2026-09-06; its VideoNuLA build also met a real NuLA, `docs/gotchas.md`
+  "I cannot measure this"), Stryker's Run (released 2026-10-24), Isometrikum and Square Roots (WIPs
+  2026-11-07 and 11-08) and phX (below). Their Model B builds (Stryker's Run Redux Lite, the CPC
+  demos') have not been seen on a real Model B, nor the CPC demos' VideoNuLA set on a real NuLA.
+  Reported: KC, 2026-11-27.
 - **phX took that lesson from its first day**: KC's real Master was in the loop from the disc
   driver's step (its decision 36) and a hardware-test disc of 21 programs (then a second of four)
   asked the knife-edge questions before the parts that stand on them were built. What it found that
@@ -1245,7 +1257,7 @@ Measured: Paradroid Layers 3, 11e, 13 (2026-08 to 2026-08-31), jsbeeb; Edge Laye
   unselectable: one of phX's overlays, copied into page 2, overwrote the `JMP` at `&0287` 196
   fields in, so every later BREAK was soft. **Its SHIFT+BREAK check passed throughout**, because
   SHIFT+BREAK reboots the disc either way: test a PLAIN BREAK, at many points of the run (phX's
-  `tools/verify_break_plain.mjs`: eight, the banner and `*CAT` after each).
+  `tools/verify_break_plain.mjs`, the kit's `template/tools/verify_break_plain.mjs`: eight, the banner and `*CAT` after each).
   Measured: 2026-11-15/16, jsbeeb Master and KC's real Master. `phX/docs/decisions.md` 59,
   `phX/docs/hwtest.md` "B7".
 
@@ -1263,7 +1275,8 @@ Measured: Paradroid Layers 3, 11e, 13 (2026-08 to 2026-08-31), jsbeeb; Edge Laye
   (`&02B6-&02BE` among them) under a program that only spins (kit, 2026-10-25, jsbeeb 2.10.2).
   `lib/test/range_free.mjs` is the instrument, with the game-driving as a module the port supplies.
   Measured: 2026-10-07, jsbeeb Master; 1942-beeb (private) `tools/measure_lowram.mjs`,
-  `tools/measure_break.mjs`, decision 141 L2. Not measured on hardware or on MOS 3.5.
+  `tools/measure_break.mjs`, decision 141 L2. Not measured on hardware or on MOS 3.5 (1942, which
+  uses these pages, plays on a real Master 128).
 - **phX's use, after `*FX 140` with its own NMI and IRQ, played on KC's real Master**: the zero
   page all its own but `&A0` (its 1770 NMI's), `&F4` (ROMSHAD, written with ROMSEL always) and
   `&FC` (the IRQ's saved A) - the MOS's `&E0-&FF` included; and `&0D40-&0D9E` of the NMI page for
@@ -1273,10 +1286,11 @@ Measured: Paradroid Layers 3, 11e, 13 (2026-08 to 2026-08-31), jsbeeb; Edge Laye
 ### Driving the 1770 yourself (Master)
 
 The driver is `lib/qdisc.6502`, `qdisc_init.6502`, `qdload.6502` and `qdload_init.6502` (after
-scarybeasts' quicdisc; `lib/README.md`). Its test `lib/test/qdisc_test.mjs`, kit 2026-10-25 on
-jsbeeb 2.10.2: 161 reads covering every track of both sides of a patterned double-sided disc, 0
-bytes wrong, 0 sentinels moved with a seek before every read; **35.4 cycles a byte in the NMI (36.4 since the kit's NMI keeps A on the stack, 2026-11-18,
-from phX), a whole-track read 506,810 cycles, a one-track seek 12,151**. jsbeeb's Master CMOS is `FDRIVE 0`
+scarybeasts' quicdisc; `lib/README.md`). Its test `lib/test/qdisc_test.mjs`, kit 2026-11-18 on
+jsbeeb 2.10.2 (the NMI keeping A on the stack, from phX): 164 reads covering every track of both
+sides of a patterned double-sided disc, 0 bytes wrong, 0 sentinels moved with a seek before every
+read; **36.4 cycles a byte in the NMI** (35.4 on 2026-10-25, before the `PHA`); **a whole-track read
+506,810 cycles, a one-track seek 12,151** (2026-10-25). jsbeeb's Master CMOS is `FDRIVE 0`
 (byte 11 reads `&25`), so only real hardware exercises the other step rates.
 
 - **A busy 1770 silently ignores a command.** Wait for the status register's busy bit to clear
@@ -1882,8 +1896,9 @@ Kept separate so they are not mistaken for the rest:
   encoding. [Paradroid layer-11e-sound.md](https://github.com/kieranhj/paradroid-beeb/blob/main/docs/layer-11e-sound.md)
 - The reverse transition out of a rupture (`UninstallIrq` then a plain frame) costs at most one
   field, unmeasured beyond the one 376-line field recorded. [Paradroid raster-timing.md](https://github.com/kieranhj/paradroid-beeb/blob/main/docs/raster-timing.md)
-- The wrap-inside-bank behaviour is an emulator result (jsbeeb) with no real-hardware
-  confirmation. [Edge CLAUDE.md](https://github.com/kieranhj/edge-beeb/blob/master/CLAUDE.md)
+- The wrap-inside-bank behaviour was measured in jsbeeb only. Edge Grinder's titles stand on it
+  (an 8K ring in each bank), and its WIP (published 2026-09-06) has run on a real Master 128, but
+  the behaviour was never isolated there. [Edge CLAUDE.md](https://github.com/kieranhj/edge-beeb/blob/master/CLAUDE.md)
   (This entry also listed the Master's mid-frame bank switch and "nothing displayed below `&3000`";
   both are now measured on real Masters - 1942's panel and phX's cards A and I, §4.)
 - phX's hardware-test results not yet in: the second disc's cards M (which RA parity takes MA13's
@@ -1891,12 +1906,14 @@ Kept separate so they are not mistaken for the rest:
   1770's end-of-command timings on KC's Master) have no recorded real result; nor has MFM timing.
 - The vertical total adjust displaying under `R6 > rows` is a jsbeeb 1.25.0 result on a Master
   (1942 Layer 2b) and on a Model B (`template/examples/vscroll`), both 2026-09-08. Rich
-  Talbot-Watkins's demo relies on the same behaviour and runs in jsbeeb too, but nothing has
-  checked it on b2, beebjit, b-em or real hardware.
+  Talbot-Watkins's demo relies on the same behaviour and runs in jsbeeb too. 1942's scroll stands
+  on it and 1942 plays on a real Master 128 (released 2026-10-23); the Model B case has not been
+  checked on b2, beebjit, b-em or a real Model B.
 - Stryker's Run's main/shadow flip with ACCCON's X set while drawing, HAZEL left paged through
-  play, and a front end that runs in the vsync interrupt with interrupts re-enabled are jsbeeb
-  results only (2026-10); its HUD rupture has been seen on b2 and its beam-raced Model B build
-  played on b2 (KC, 2026-10-23 and 10-25), neither on real hardware yet.
+  play, and a front end that runs in the vsync interrupt with interrupts re-enabled were measured
+  in jsbeeb only (2026-10); its HUD rupture was seen on b2 and its beam-raced Model B build played
+  on b2 (KC, 2026-10-23 and 10-25). The Master release (2026-10-24) has since run on a real Master
+  128; the Model B build has not been seen on a real Model B.
   [strykers-run PLAN.md](https://github.com/kieranhj/strykers-run/blob/main/PLAN.md)
 - DFS sector timings are jsbeeb's disc model and were flagged as such before any faster reader was
   costed. [Paradroid loader-compression.md](https://github.com/kieranhj/paradroid-beeb/blob/main/docs/loader-compression.md)

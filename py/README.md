@@ -17,7 +17,8 @@ It is also a package, so the tests can import it and so you can `pip install -e 
 decide which modules you want. A project should not *depend* on it - the modules are short and
 your game will want them changed.
 
-Pillow is the only dependency, and only `art/`, `cpc/cpcscr.py` and `modes.render()` use it.
+Pillow is the only required dependency, and only `art/`, `cpc/cpcscr.py` and `modes.render()` use
+it; `z80` and numpy are the optional `arcade` extra (below).
 No library module imports either port's code; only the tests do, by path, and skip if the port is
 not on the machine.
 
@@ -25,7 +26,7 @@ not on the machine.
 
 | Module | What it is | From |
 |---|---|---|
-| `zx02.py` | **What a new port compresses with.** Daniel Serpell's ZX02 - his 6502-tuned fork of ZX0 - and a decompressor, in Python: the default stream (forwards, positive offsets, 8-bit gamma ending on a 0), the one `lib/zx02depack.6502` decodes. `compress()` matches the reference `zx02.exe` (which pads a trailing zero on some inputs); `decompress()` is the oracle every stream is round-tripped through before a disc is written. Why it, and not ZX0: half the depacker, 2.14x the decode speed, +0.11% on the packed size, measured over 43 real files from both ports - the module header has the numbers | new in the kit, from [dmsc/zx02](https://github.com/dmsc/zx02) (MIT) |
+| `zx02.py` | **What a new port compresses with.** Daniel Serpell's ZX02 - his 6502-tuned fork of ZX0 - and a decompressor, in Python: the default stream (forwards, positive offsets, 8-bit gamma ending on a 0), the one `lib/zx02depack.6502` decodes. `compress()` matches the reference `zx02.exe` byte for byte (v3; the v2 release wrote uninitialised bytes after the END marker - `../docs/build-portability.md` rule 16); `decompress()` is the oracle every stream is round-tripped through before a disc is written. Why it, and not ZX0: half the depacker, 2.14x the decode speed, +0.11% on the packed size, measured over 43 real files from both ports - the module header has the numbers | new in the kit, from [dmsc/zx02](https://github.com/dmsc/zx02) (MIT) |
 | `zx0.py` | Einar Saukas's ZX0 compressor and a decompressor, in Python: the default v2 stream (forwards, inverted new-offset MSB), the one `lib/zx0depack.6502` decodes. `compress()` is byte-identical to the reference `zx0.exe`, and slow; `decompress()` is the oracle both ports run every stream through before writing a disc. **Kept because the two shipping discs are ZX0 discs**; `dfs.compress(..., codec=zx0)` selects it | `tools/zx0.py`, byte-identical in [paradroid-beeb](https://github.com/kieranhj/paradroid-beeb/blob/main/tools/zx0.py) and [edge-beeb](https://github.com/kieranhj/edge-beeb/blob/master/tools/zx0.py) |
 | `listing.py` | Baron's symbol dump (`--symbols`) and its `-v` listing: `symbols()` (every symbol as `name -> [address]` - labels, computed constants and the `ZA_AUTO` allocations that exist nowhere else; it reads either file, and a dump has far more in it), `values()` (the dump's non-numeric symbols too) and `opcode_stream()` (one entry per emitted instruction - opcode and operand length, no operand values - for `docs/verification.md`'s procedure 13, proving a change that moved addresses altered no instruction, and a listing only). `python -m beeb_port_kit.listing symbols build/game.symbols.json NAME` from the command line `crossings()` (`listing.py pages`) lists every taken branch whose target is on another page, for a cycle-tight loop | new with Baron; the reducer both ports wrote inline and neither kept |
 | `baron_dbg.py` | A Baron build - the `-v` listing, the `--symbols` dump and the raw `-o` disc - written out as the ld65 debug file (`game.dbg`), section images and a generated statement file, so that [beebgame](https://github.com/ebenupton/beebgame)'s `tools/dataflow` static analyses run on it unmodified. Baron gives no source line per statement, so it re-finds each one by walking the sources through `INCLUDE` and `MACRO` and prints how many it placed; symbol references come from the statement text, resolved through the `{ }` scopes. `docs/dataflow.md` is the account; `template/tools/analyse.py` drives it | new in the kit, 2026-10-06 |
@@ -82,14 +83,15 @@ kit against the ports' own tools (`dither_pair` against Edge's `bbc.py`, `in_pla
 against Paradroid's `make_disc.py`, `unpack_mode1` against its `verify_bbc.py`, `parse_c64_table`
 over Edge's C64 source; `model_stub` against 1942's v1.0 `make_disc.py`, `GfxLayout`, `SubCPU` and `ay2sn` against 1942's `arcade.py`, sound rips and `sn*.json`) and each compressor against its reference exe ([`zx02.exe`](https://github.com/dmsc/zx02/releases), `zx0.exe`); each of those reads
 the other repository by path and **skips** if it is absent. `tests/paths.py` holds the paths;
-override them with the `EDGE_BEEB`, `PARADROID_BEEB`, `T1942_BEEB`, `ZX0_EXE` and `ZX02_EXE` environment
-variables. The MAME smoke tests are opt-in (`BEEB_KIT_MAME_SMOKE=1`, with MAME and the ROM set present). No
+override them with the `EDGE_BEEB`, `PARADROID_BEEB`, `T1942_BEEB`, `STRYKERS_BEEB`, `ZX0_EXE` and `ZX02_EXE`
+environment variables (their defaults in `paths.py` are still the old OneDrive paths, so without
+them those tests skip). The MAME smoke tests are opt-in (`BEEB_KIT_MAME_SMOKE=1`, with MAME and the ROM set present). No
 test writes into any port.
 
 ## Driving `dfs.py` from a project's `make_disc.py`
 
 `examples/make_disc_example.py` is the whole shape; a real one has longer tables. The project owns
-three things, all of which must agree with `src/main.asm`'s loader:
+three things, all of which must agree with `src/main.6502`'s loader:
 
 ```python
 from beeb_port_kit import dfs
@@ -117,9 +119,9 @@ For a stream that must unpack over itself (Paradroid's font, which lands at `&37
 to `&3000`), pass `in_place=True`: it then requires `stream >= dest + in_place_delta(packed)`,
 the margin measured by walking that particular stream's decode.
 
-**Pick one compressor and always use it.** `compress(raw, None)` runs `zx02.py`, which ends one
-byte short of the reference on some inputs. A build that uses whichever is installed makes a
-disc that depends on the machine. The template builds the reference from vendored source
+**Pick one compressor and always use it.** `compress(raw, None)` runs `zx02.py`, pure Python and
+slow; it gives the same stream as the vendored v3 exe, but the v2 release exe does not, so a
+build that uses whichever is installed makes a disc that depends on the machine. The template builds the reference from vendored source
 (`template/tools/zx02src/`, `../docs/build-portability.md` rule 14).
 
 **Comparing two images:** `python -m beeb_port_kit.dfs compare a.ssd b.ssd [--ignore INFO --ignore !BOOT]`

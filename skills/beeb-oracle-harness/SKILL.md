@@ -95,7 +95,7 @@ is a worked one.
    failing has not been shown able to.
 
 **Nothing may read RAM it did not write.** jsbeeb zeroes RAM; a real machine's power-on RAM is
-junk, and the junk survives BREAK. phX's `harness.mjs` (not yet the template's) takes `JUNK=seed`:
+junk, and the junk survives BREAK. The template's `harness.mjs` (from phX) takes `JUNK=seed`:
 before booting it fills zero page below the MOS's, main RAM from PAGE, ANDY, HAZEL, shadow and the
 sideways banks from a seeded PRNG (`JUNK_ONLY=zp,main,...` narrows it), then boots by a **soft**
 BREAK, which keeps it - as the owner's SHIFT+BREAK after a run did. Run the suite under a few

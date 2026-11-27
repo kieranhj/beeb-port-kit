@@ -718,7 +718,8 @@ Source: [strykers-run BUGS.md #1, #16, #17](https://github.com/kieranhj/strykers
 **What jsbeeb ignores, a real machine may not: never set ACCCON bits 5-7.** jsbeeb ignores TST,
 IFJ and IRR, so a write that sets them passes every emulator check; phX's analyser draw once wrote
 CRTC R0 values into ACCCON. What a real Master does with them was not observed - which is the
-point: watch every ACCCON write over the whole run (phX's `tools/acccon_watch.mjs`) and change
+point: watch every ACCCON write over the whole run (phX's `tools/acccon_watch.mjs`; the kit's
+`template/tools/acccon_watch.mjs`) and change
 ACCCON a bit at a time with `tsb`/`trb` (one instruction, so no IRQ lands between its read and its
 write) or by a masked compose (`hardware-facts.md` §4).
 Source: `phX/CLAUDE.md` Traps (B7 step 0).

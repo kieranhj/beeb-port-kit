@@ -11,11 +11,12 @@ source at all - only the arcade ROM, running in MAME - and took seven weeks, the
 the second's pace. This kit is what each still had to rediscover, packaged so the next does not.
 A fourth project used the kit for another kind of job:
 [Stryker's Run](https://github.com/kieranhj/strykers-run) (BBC Master 128 and Model B, 2026-10-16 to
-10-25), a BBC original rebuilt byte for byte from its disassembly, then made faster, flicker free and
+10-25; released 2026-10-24 as Stryker's Run Redux and Redux Lite), a BBC original rebuilt byte for byte from its disassembly, then made faster, flicker free and
 playable on a Model B; what it added is in `PORTING.md` section 2.1c and through the docs and tools.
 
 Two **Amstrad CPC demos** followed (Vanity's 4K intros Isometrikum and Square Roots, ported to a
-Model B with 32K of sideways RAM in November 2026, the second overnight from the first): a packed
+Model B with 32K of sideways RAM and to the Master in November 2026, the second overnight from the
+first, both published as Bitshifters WIPs): a packed
 Z80 binary with no source, effects locked to the field, a VideoNuLA set with the CPC's palette, and
 a size crunch to 7,582 bytes. What they added is `docs/cpc-demo-porting.md`, `template/tools/cpc/`,
 two skills and two library files. A third, **phX** (Condense's 6128 demo, ported to a Master 128 in
@@ -23,7 +24,15 @@ November 2026), was the opposite of a 4K intro: eighteen cycle-exact parts, a tw
 loaded behind static screens, five minutes of music, and the original's own source published by
 its authors. It added that guide's sections 13-19 (the source review, a WinAPE gate on the
 reference, the disc as the specification, the sequence's backbone), real-Master measurements
-from a hardware-test disc, and two jsbeeb versions in the loop.
+from a hardware-test disc, two jsbeeb versions in the loop, three skills (`beeb-winape-check`,
+`beeb-hwtest-disc`, `beeb-ay-offline`), two library files (`zx02stream.6502`, `fzdepack.6502`)
+and its tools.
+
+**Where it stands (2026-11-27).** Paradroid, 1942 and Stryker's Run are released on
+[bitshifters.github.io](https://bitshifters.github.io); Edge Grinder, the two CPC demos and phX
+went out as WIPs. Every one of those has run on a real Master 128; none of the Model B builds
+has been recorded on a real Model B. The kit holds what was learnt up to phX (merged
+2026-11-18). Ports since (Space Trip, Push, linear-roto) have not been folded in yet.
 
 **Be clear about what this is.** Everything under `docs/`, `skills/` and `PORTING.md` is written
 to be loaded into an agent's context: dense, exhaustive, and cited, because that is what makes an
@@ -124,13 +133,19 @@ skills/                 the procedures as Claude Code skills; copy into .claude/
                         pass, the WIP publish, the release and the micro-optimisation grind
 lib/                    6502 includes the ports shared: depacker, IRQ owner, constants, keyboard
                         read, loader, and qdisc*.6502 - a Master's own WD1770 driver, for a game
-                        that loads after the filing system is gone; nmos.6502 (65SC12 code that
-                        also builds for a Model B) and sfx50.6502 (sound effects at 50 Hz for a
-                        game that owns IRQ1V). Baron syntax (the assembler
+                        that loads after the filing system is gone, with qdload*.6502 for files
+                        by name; break.6502 (BREAK clears RAM); swram_probe.6502; nmos.6502
+                        (65SC12 code that also builds for a Model B) and sfx50.6502 (sound
+                        effects at 50 Hz for a game that owns IRQ1V); from the CPC and phX
+                        ports ay2sn.6502 (the AY on the SN at run time), unshrinkler.6502,
+                        zx02stream.6502 (ZX02 decoded a few bytes at a time into a ring) and
+                        fzdepack.6502 (twice ZX02's unpack speed). Baron syntax (the assembler
                         the kit defaults to now); docs/toolchain-baron.md has the BeebASM delta
 py/                     the Python halves the ports shared: ZX02 and ZX0, DFS image builder, mode
-                        packers, C64 readers, the art sheet pipeline, the decisions-table lint
-                        (check_decisions.py), ay2sn.py (AY-3-8910 register streams to the
+                        packers, C64 readers, CPC DSK and screen readers (cpc/), the art sheet
+                        pipeline, the decisions-table lint (check_decisions.py), Baron's
+                        listing and symbol dump (listing.py), beebgame's dataflow analyses on a
+                        Baron or beebasm build (baron_dbg.py, beebasm_dataflow.py), ay2sn.py (AY-3-8910 register streams to the
                         SN76489, offline), sfx50.py (the MOS's sound effects fitted as 50 Hz
                         ramps), and mame/ - running MAME as an instrument, per-frame
                         capture records, ROM sets and gfx layouts, rotation, a headless Z80
@@ -147,6 +162,10 @@ template/               a starter project that boots to a panel above a play are
                         tools/cpc/ with the CPC instrument (DSK, depack, a scanline CPC, CPC
                         timing, coverage disassembly, the two reference shapes); shrinkler.py,
                         size_report.py, grind_bytes.py and verify_image.mjs for a crunch;
+                        from phX the frame contract and BREAK checks (verify_frame,
+                        verify_break, acccon_watch), the hardware-test checks (probe_6845,
+                        probe_record, hwtest_check), the offline AY->SN pipeline (music_extract,
+                        music_convert, music_pack) and the FZ packer (fz.py);
                         tools/mame/ with the Lua capture harnesses; template/examples/vscroll
                         is the other frame shape - the play area FIRST, scrolled one scanline
                         at a time under the cursor keys, with its own oracle and its
@@ -161,15 +180,20 @@ the header when you fork it.
 
 1. Point your agent at [`PORTING.md`](PORTING.md). It is long because it is the whole method,
    and the agent is the one who has to read all of it.
-2. Copy `template/` to a new repository and build it. It should boot in jsbeeb.
-3. Copy `skills/` into the project's `.claude/skills/`.
+2. Copy `template/` to a new repository and build it: `.\build.ps1` on Windows (from the kit,
+   `make template` does the same), `make` on any POSIX make. It needs Baron 0.6.0 (`$BARON`,
+   `bin/` or the PATH) and a C compiler once, for the vendored ZX02; `template/README.md` has the
+   rest. `build/game.ssd` should boot in jsbeeb as `B-DFS1.2`.
+3. Copy `skills/` into the project's `.claude/skills/` (`skills/README.md`), and `template/.mcp.json`
+   pins the jsbeeb MCP the harnesses use (`jsbeeb-mcp@4.3.0`).
+   For the Python half, `pip install -e py` (`py/README.md`).
 4. Have the agent write the proposal, using section 2.3's table, and take your first decisions.
 5. Layer 0.
 
 ## Provenance
 
-Every line of new code in the three ports, and in the CPC demo ports after them (Isometrikum,
-Square Roots, phX), was written by Claude Code, directed and reviewed by Kieran Connell; 1942's
+Every line of new code in the three ports, in Stryker's Run, and in the CPC demo ports after them
+(Isometrikum, Square Roots, phX), was written by Claude Code, directed and reviewed by Kieran Connell; 1942's
 disc driver derives from scarybeasts' quicdisc, relicensed for it (phX's 1770 loader forks the
 kit's copy), and its title player is his p15k3 (which the kit links to rather than carries);
 `lib/unshrinkler.6502` is Dudek and Fusik's unShrinkler, translated (zlib licence). The CPC

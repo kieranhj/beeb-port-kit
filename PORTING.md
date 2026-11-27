@@ -237,7 +237,7 @@ and `docs/hardware-facts.md` the evidence - a port that got this wrong hung on r
 **On a Master there is a third answer: own the 1770 yourself.** 1942 loads through the DFS at
 boot only, then calls `OSBYTE 140` like a load-once game - and every later load, at every stage
 seam, goes through its own disc driver (`lib/qdisc.6502`, from scarybeasts' quicdisc): the WD1770
-driven direct, NMI-fed at 35 cycles a byte, non-blocking, with the catalogue cached at boot. So
+driven direct, NMI-fed at about 36 cycles a byte, non-blocking, with the catalogue cached at boot. So
 the filing system's workspace is freed as if the game never loaded again, the game keeps its
 interrupts and its rupture running through a load (a seam holds the picture 0.36 s with the sound
 playing), and a rationed background read during play becomes possible (1942's bomber and its

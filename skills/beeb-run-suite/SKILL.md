@@ -19,8 +19,10 @@ has the contract.
 
 1. **Build every variant the lines need, then do not build again until the suite finishes.**
    Every line reads the build's disc and its symbol dump; a rebuild under a running suite scores
-   half of it on one build and half on another. In the template that is `.\build.ps1` and
-   `.\build.ps1 -Master` (or `make` and `make master`), and `examples\vscroll\build.ps1`
+   half of it on one build and half on another. In the template that is `.\build.ps1`,
+   `.\build.ps1 -Master`, `.\build.ps1 -Shift 256` and `.\build.ps1 -Shift 256 -ShiftEnd` (the
+   relocation pair `verify_cmds.py` reads as `game-shift256*.ssd`; or `make`, `make master` and the
+   `SHIFT`/`SHIFT_END` makes), and `examples\vscroll\build.ps1`
    (PowerShell only). If the
    project has a build meant for the suite (1942's `-PlayBoot` boots straight into play), use it.
 

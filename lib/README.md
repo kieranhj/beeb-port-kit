@@ -7,7 +7,9 @@ from the third port, [1942](https://github.com/kieranhj/1942-beeb), a Master-onl
 kept reading the disc after its boot: its own 1770 driver (four files) and BREAK-clears-RAM;
 then from the fourth, [Stryker's Run](https://github.com/kieranhj/strykers-run) (an original
 rebuilt from its disassembly, optimised for the Master, then taken down to a Model B), the
-65SC12-to-NMOS macros and a 50 Hz sound effect driver. MIT, Kieran Connell; the 1770 driver is derived from scarybeasts' quicdisc, relicensed for
+65SC12-to-NMOS macros and a 50 Hz sound effect driver; from the CPC demo ports (Isometrikum,
+Square Roots) the run-time AY-to-SN layer with its tables and the Shrinkler depacker; and from phX
+a resumable ZX02 ring decoder and the FZ depacker - twenty files in all. MIT, Kieran Connell; the 1770 driver is derived from scarybeasts' quicdisc, relicensed for
 this use (its header has the wording).
 
 ## The fork-and-hack rule
@@ -111,7 +113,7 @@ It printed, over 43 data files from the two shipping ports (242,481 bytes), on 2
 
 Assembling proves the syntax, and nothing more. `unpack_andy` assembled in `test_lib.6502` from
 the day it was written. The first port to call it, 1942, found it put its stream 135 bytes out
-(its BUGS.md #21). Two routines now have a disc that boots and checks what they did:
+(its BUGS.md #21). Three discs boot and check what their routines did:
 
 | Test | What it proves | Pass |
 |---|---|---|
@@ -133,8 +135,10 @@ so in the **exit code**. From the kit's root, with `template/bin` populated:
 | `node lib/test/zx02stream_test.mjs [MODEL]` (`zx02stream_test.6502`) | `zx02stream.6502`: two ZX02 streams (`zx02 -m 1024`, synthetic) one after the other into a 1K ring, by `zs_main` in units of 1-37 bytes AND `zs_irq` from IRQ1V, read out by a reader taking up to 16 bytes across the wrap (the mirror); the output against the data byte for byte, both callers seen to run and the busy flag seen to keep the interrupt out, every store the decoder makes checked (in a jsbeeb hook) to leave `ZS_GAP` between it and the reader, the mirror equal to the ring's start; then stream A again, IRQ off, timed | jsbeeb 2.10.2, 2026-11-18, Master and B-DFS1.2 alike: 9,000 bytes, 0 wrong; 54 / 58 interrupt units, 108 / 105 interrupts kept out by the busy flag; 0 gap intrusions in 9,000 stores; **88 cycles a byte** in 32-byte units, 99.6 in 4-byte units (the test loop's ~25 a unit included) |
 | `node lib/test/range_free.mjs DISC DRIVER.mjs` | NOT a pass/fail on the kit: the **"is this RAM free?" instrument**, from 1942's `measure_lowram` and `measure_break`. Your DRIVER module plays the game; it hooks every write into the ranges (default: the MOS low RAM a Master game might take) and names the writer, then fills each block with four patterns and presses BREAK. `range_free_example.mjs` is its sanity check: on `break_test`'s disc, where the MOS still owns the IRQ, it must FAIL | the example: 27 bytes written by the MOS in `&0240-&02CD`; BREAK needs `&0200-&027F` and `&0280-&02FF` |
 
-Between them, every routine in `lib/` has now been run, not just assembled, except the ZX0
-depacker (stepped in py65 by the bench below, and it is what both shipping discs use).
+Between them and the tests above, every routine in `lib/` has now been run, not just assembled,
+except the ZX0 depacker (stepped in py65 by the bench above, and it is what both shipping discs
+use) and `ay2sn.6502` and `unshrinkler.6502`, which ran in their source ports but have no kit test
+(their headers do not say so yet).
 
 Each file's header has its build line. **A routine with no runtime test should say so in its
 header**, so the first caller knows it's first.

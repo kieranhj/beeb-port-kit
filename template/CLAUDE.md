@@ -85,8 +85,8 @@ because the disc depends on its bytes. The build prints the image's `sha256`. Th
 all of this are `../docs/build-portability.md`: `.POSIX:` stays the Makefile's first line,
 host filenames are lowercase, and no `.exe` or absolute path goes in the build.
 
-**`RELEASE` and `MASTER` are `-D` symbols and every build passes both**, so that a build says
-what it is. **The build timestamp is not a `-D`**: Baron has no `TIME$`, so
+**`RELEASE`, `MASTER`, `SHIFT` and `SHIFT_END` are `-D` symbols and every build passes all four**,
+so that a build says what it is (Baron cannot default one; `SHIFT` is 0 but on the relocation pair). **The build timestamp is not a `-D`**: Baron has no `TIME$`, so
 `tools/build_stamp.py` writes `build/build_time.6502` (`BUILD_TIME = "..."` and `BUILD_COMMIT =
 "..."`, HEAD's short hash) and `main.6502` includes it; `INFO` prints both, so commit before
 building a disc you publish. The time is the **source's**, not the clock's: `SOURCE_DATE_EPOCH`, or
@@ -94,8 +94,8 @@ the last commit, with `+` if the tree is dirty. So two machines building the sam
 the same disc. A bare invocation:
 
 ```
-python tools/build_stamp.py build game.config RELEASE=0 MASTER=0
-baron --warn 2 -o build/game-raw.ssd --title GAME --opt 2 -D RELEASE=0 -D MASTER=0 \
+python tools/build_stamp.py build game.config RELEASE=0 MASTER=0 SHIFT=0 SHIFT_END=0
+baron --warn 2 -o build/game-raw.ssd --title GAME --opt 2 -D RELEASE=0 -D MASTER=0 -D SHIFT=0 -D SHIFT_END=0 \
       --symbols build/game.symbols.json -v src/main.6502 > build/game.lst
 python tools/make_disc.py build/game-raw.ssd build/game.ssd
 ```

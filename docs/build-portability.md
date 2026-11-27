@@ -110,10 +110,9 @@ test to run before asking anyone else to try a build.
 
     Fixed, three ways:
 
-    - `tools/zx02src/src/compress.c` carries a one-line patch, `*output_size =
-      output_index;`, recorded in `VENDORED.md`. Upstream `main` does the same, but there
-      is no tag after `v2` and `main` also changes the size ESTIMATE, which would move
-      streams and therefore the disc. The patch moves **no emitted stream byte**.
+    - `tools/zx02src/` is upstream's `v3` (2026-09-25), unmodified, which has the fix
+      (`VENDORED.md`). Until 2026-10-13 the kit carried it as a one-line local patch,
+      `*output_size = output_index;`, on `v2`. Neither moves an emitted stream byte.
     - `make_disc.py` refuses any stream with bytes after its END marker, whatever
       compressor produced it. The first attempt re-ran the compressor under a changed
       environment and compared - **that does not work**, because the leaked bytes often
